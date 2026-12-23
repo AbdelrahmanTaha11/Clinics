@@ -1,4 +1,4 @@
-﻿namespace Clinics.Branches.Domain;
+﻿namespace Clinics.Branches.Domain.Entities;
 
 public class Clinic
 {
