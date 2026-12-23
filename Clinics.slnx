@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="Clinic.Application/Clinic.Application.csproj" />
+  <Project Path="Clinics.Branches.Application/Clinics.Branches.Application.csproj" />
   <Project Path="Clinics.Domain/Clinics.Branches.Domain.csproj" />
+  <Project Path="Clinics.Shared/Clinics.Shared.csproj" />
 </Solution>
