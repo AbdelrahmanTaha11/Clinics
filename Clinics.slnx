@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Clinic.Application/Clinic.Application.csproj" />
+  <Project Path="Clinics.Domain/Clinics.Domain.csproj" />
 </Solution>
