@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="Clinic.Application/Clinic.Application.csproj" />
   <Project Path="Clinics.Branches.Application/Clinics.Branches.Application.csproj" />
+  <Project Path="Clinics.Branches.Infrastructure/Clinics.Branches.Infrastructure.csproj" Id="d6fa20ce-2e55-40b3-b551-e7b1299d655c" />
   <Project Path="Clinics.Domain/Clinics.Branches.Domain.csproj" />
   <Project Path="Clinics.Shared/Clinics.Shared.csproj" />
 </Solution>
