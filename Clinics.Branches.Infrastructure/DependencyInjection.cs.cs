@@ -1,0 +1,23 @@
+﻿using Clinics.Branches.Application.Clinics;
+using Clinics.Branches.Infrastructure.Persistence;
+using Clinics.Branches.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Clinics.Branches.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddBranchesInfrastructure(
+        this IServiceCollection services,
+        string connectionString)
+    {
+        services.AddDbContext<BranchesDbContext>(options =>
+            options.UseSqlServer(connectionString, sql =>
+                sql.MigrationsHistoryTable("__EFMigrationsHistory", "branches")));
+
+        services.AddScoped<IClinicRepository, ClinicRepository>();
+
+        return services;
+    }
+}

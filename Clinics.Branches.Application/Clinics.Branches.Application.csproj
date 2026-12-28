@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Clinic.Application\Clinic.Application.csproj" />
     <ProjectReference Include="..\Clinics.Domain\Clinics.Branches.Domain.csproj" />
     <ProjectReference Include="..\Clinics.Shared\Clinics.Shared.csproj" />
   </ItemGroup>
