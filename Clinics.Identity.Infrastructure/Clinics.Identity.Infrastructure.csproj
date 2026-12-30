@@ -5,12 +5,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+	
+	<ItemGroup>
+  <FrameworkReference Include="Microsoft.AspNetCore.App" />
+</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Clinics.Identity.Application\Clinics.Identity.Application.csproj" />
     <ProjectReference Include="..\Clinics.Identity.Domain\Clinics.Identity.Domain.csproj" />
   </ItemGroup>
 

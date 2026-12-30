@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -24,6 +24,7 @@
     <ProjectReference Include="..\Clinics.Branches.Infrastructure\Clinics.Branches.Infrastructure.csproj" />
     <ProjectReference Include="..\Clinics.Branches.Presentation\Clinics.Branches.Presentation.csproj" />
     <ProjectReference Include="..\Clinics.Identity.Infrastructure\Clinics.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\Clinics.Identity.Presentation\Clinics.Identity.Presentation.csproj" />
   </ItemGroup>
 
 </Project>
