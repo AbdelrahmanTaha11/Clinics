@@ -1,4 +1,7 @@
-﻿namespace Clinics.Branches.Application.Clinics;
+﻿using Clinics.Branches.Application.Clinics.DTOs;
+using Clinics.Branches.Application.Clinics.Interfaces;
+
+namespace Clinics.Branches.Application.Clinics.Queries;
 
 public record GetClinicsQuery;
 

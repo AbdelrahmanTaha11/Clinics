@@ -1,8 +1,9 @@
-﻿using Clinics.Branches.Application.Clinics;
+﻿using Clinics.Branches.Application.Clinics.Commands;
+using Clinics.Branches.Application.Clinics.Queries;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-
+using Clinics.Branches.Presentation.Doctors;
 namespace Clinics.Branches.Presentation.Clinics;
 
 public static class BranchesEndpoints
@@ -50,6 +51,7 @@ public static class BranchesEndpoints
 
             return Results.Ok(result.Value);
         });
+        app.MapDoctorsEndpoints();
 
         return app;
     }

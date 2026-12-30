@@ -1,4 +1,4 @@
-﻿using Clinics.Branches.Application.Clinics;
+﻿using Clinics.Branches.Application.Clinics.Interfaces;
 using Clinics.Branches.Domain.Entities;
 using Clinics.Branches.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -19,5 +19,10 @@ public class ClinicRepository(BranchesDbContext context) : IClinicRepository
 
     public Task SaveChangesAsync(CancellationToken ct)
         => context.SaveChangesAsync(ct);
-   
+
+    public Task<bool> ExistsByIdAsync(Guid id, CancellationToken ct)
+    {
+        return context.Clinics.AnyAsync(c => c.Id == id, ct);
+    }
+
 }

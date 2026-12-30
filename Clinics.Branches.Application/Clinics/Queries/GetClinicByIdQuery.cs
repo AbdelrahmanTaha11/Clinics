@@ -1,6 +1,8 @@
-﻿using Clinics.Shared;
+﻿using Clinics.Branches.Application.Clinics.DTOs;
+using Clinics.Branches.Application.Clinics.Interfaces;
+using Clinics.Shared;
 
-namespace Clinics.Branches.Application.Clinics;
+namespace Clinics.Branches.Application.Clinics.Queries;
 
 public record GetClinicByIdQuery(Guid Id);
 

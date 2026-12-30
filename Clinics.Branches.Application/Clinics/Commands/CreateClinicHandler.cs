@@ -1,7 +1,8 @@
-﻿using Clinics.Branches.Domain.Entities;
+﻿using Clinics.Branches.Application.Clinics.Interfaces;
+using Clinics.Branches.Domain.Entities;
 using Clinics.Shared;
 
-namespace Clinics.Branches.Application.Clinics;
+namespace Clinics.Branches.Application.Clinics.Commands;
 
 public class CreateClinicHandler(IClinicRepository repository)
 {

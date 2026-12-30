@@ -1,4 +1,5 @@
-﻿using Clinics.Branches.Application.Clinics;
+﻿using Clinics.Branches.Application.Clinics.DTOs;
+using Clinics.Branches.Application.Clinics.Interfaces;
 using Clinics.Branches.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 

@@ -1,4 +1,6 @@
-﻿namespace Clinics.Branches.Application.Clinics;
+﻿using Clinics.Branches.Application.Clinics.DTOs;
+
+namespace Clinics.Branches.Application.Clinics.Interfaces;
 
 public interface IClinicQueries
 {
