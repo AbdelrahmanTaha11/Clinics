@@ -1,5 +1,6 @@
 ﻿using Clinics.Branches.Application.Clinics.Interfaces;
 using Clinics.Branches.Application.Doctors.Abstractions;
+using Clinics.Branches.Application.Schedules.Abstractions;
 using Clinics.Branches.Infrastructure.Persistence;
 using Clinics.Branches.Infrastructure.Queries;
 using Clinics.Branches.Infrastructure.Repositories;
@@ -22,6 +23,8 @@ public static class DependencyInjection
         services.AddScoped<IClinicQueries, ClinicQueries>();
         services.AddScoped<IDoctorRepository, DoctorRepository>();
         services.AddScoped<IDoctorQueries, DoctorQueries>();
+        services.AddScoped<IDoctorScheduleRepository, DoctorScheduleRepository>();
+        services.AddScoped<IDoctorScheduleQueries, DoctorScheduleQueries>();
 
         return services;
     }

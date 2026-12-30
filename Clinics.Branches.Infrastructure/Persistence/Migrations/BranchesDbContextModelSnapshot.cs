@@ -76,12 +76,47 @@ namespace Clinics.Branches.Infrastructure.Persistence.Migrations
                     b.ToTable("Doctors", "branches");
                 });
 
+            modelBuilder.Entity("Clinics.Branches.Domain.Entities.DoctorSchedule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("DoctorId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeOnly>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DoctorId", "DayOfWeek", "StartTime")
+                        .IsUnique();
+
+                    b.ToTable("DoctorSchedules", "branches");
+                });
+
             modelBuilder.Entity("Clinics.Branches.Domain.Entities.Doctor", b =>
                 {
                     b.HasOne("Clinics.Branches.Domain.Entities.Clinic", null)
                         .WithMany()
                         .HasForeignKey("ClinicId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Clinics.Branches.Domain.Entities.DoctorSchedule", b =>
+                {
+                    b.HasOne("Clinics.Branches.Domain.Entities.Doctor", null)
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 #pragma warning restore 612, 618
