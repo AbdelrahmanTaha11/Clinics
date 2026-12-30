@@ -1,0 +1,18 @@
+﻿using Clinics.Shared;
+
+namespace Clinics.Branches.Application.Clinics;
+
+public record GetClinicByIdQuery(Guid Id);
+
+public class GetClinicByIdHandler(IClinicQueries queries)
+{
+    public async Task<Result<ClinicDto>> Handle(GetClinicByIdQuery query, CancellationToken ct)
+    {
+        var clinic = await queries.GetByIdAsync(query.Id, ct);
+
+        if (clinic is null)
+            return Result<ClinicDto>.Failure("Clinic not found.");
+
+        return Result<ClinicDto>.Success(clinic);
+    }
+}

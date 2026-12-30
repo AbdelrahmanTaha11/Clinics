@@ -28,6 +28,29 @@ public static class BranchesEndpoints
             return Results.Created($"/api/clinics/{result.Value}", new { id = result.Value });
         });
 
+        group.MapGet("/", async (
+    GetClinicsHandler handler,
+    CancellationToken ct) =>
+        {
+            var clinics = await handler.Handle(new GetClinicsQuery(), ct);
+            return Results.Ok(clinics);
+        });
+
+        group.MapGet("/{id:guid}", async (
+            Guid id,
+            GetClinicByIdHandler handler,
+            CancellationToken ct) =>
+        {
+            var result = await handler.Handle(new GetClinicByIdQuery(id), ct);
+
+            if (!result.IsSuccess)
+            {
+                return Results.NotFound(new { error = result.Error });
+            }
+
+            return Results.Ok(result.Value);
+        });
+
         return app;
     }
 }
