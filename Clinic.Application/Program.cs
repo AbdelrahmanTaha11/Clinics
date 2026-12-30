@@ -1,6 +1,7 @@
 using Clinics.Branches.Infrastructure;
+using Clinics.Branches.Presentation;
+using Clinics.Branches.Presentation.Clinics;
 using Serilog;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,7 @@ var connectionString = builder.Configuration.GetConnectionString("ClinicsDb")
     ?? throw new InvalidOperationException("Connection string 'ClinicsDb' was not found.");
 
 builder.Services.AddBranchesInfrastructure(connectionString);
+builder.Services.AddBranchesPresentation();
 
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
@@ -28,5 +30,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapHealthChecks("/health/live");
+app.MapBranchesEndpoints();
 
 app.Run();
