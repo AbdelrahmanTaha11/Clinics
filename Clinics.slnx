@@ -4,5 +4,7 @@
   <Project Path="Clinics.Branches.Infrastructure/Clinics.Branches.Infrastructure.csproj" Id="d6fa20ce-2e55-40b3-b551-e7b1299d655c" />
   <Project Path="Clinics.Branches.Presentation/Clinics.Branches.Presentation.csproj" Id="dedac794-cc48-44dc-933c-7aa5291ed4f3" />
   <Project Path="Clinics.Domain/Clinics.Branches.Domain.csproj" />
+  <Project Path="Clinics.Identity.Domain/Clinics.Identity.Domain.csproj" Id="8889f6a5-e658-44dd-b0f3-32ab50220004" />
+  <Project Path="Clinics.Identity.Infrastructure/Clinics.Identity.Infrastructure.csproj" Id="c7fe047a-91b1-4294-82c4-9eb892982270" />
   <Project Path="Clinics.Shared/Clinics.Shared.csproj" />
 </Solution>

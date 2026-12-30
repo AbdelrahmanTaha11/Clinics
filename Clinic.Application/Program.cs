@@ -1,6 +1,7 @@
 using Clinics.Branches.Infrastructure;
 using Clinics.Branches.Presentation;
 using Clinics.Branches.Presentation.Clinics;
+using Clinics.Identity.Infrastructure;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ var connectionString = builder.Configuration.GetConnectionString("ClinicsDb")
     ?? throw new InvalidOperationException("Connection string 'ClinicsDb' was not found.");
 
 builder.Services.AddBranchesInfrastructure(connectionString);
+builder.Services.AddIdentityInfrastructure(connectionString);
 builder.Services.AddBranchesPresentation();
 
 builder.Services.AddOpenApi();

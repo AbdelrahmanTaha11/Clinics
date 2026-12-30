@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Clinics.Branches.Infrastructure\Clinics.Branches.Infrastructure.csproj" />
     <ProjectReference Include="..\Clinics.Branches.Presentation\Clinics.Branches.Presentation.csproj" />
+    <ProjectReference Include="..\Clinics.Identity.Infrastructure\Clinics.Identity.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
