@@ -1,9 +1,11 @@
 ﻿using Clinics.Branches.Application.Clinics.Interfaces;
 using Clinics.Branches.Application.Doctors.Abstractions;
 using Clinics.Branches.Application.Schedules.Abstractions;
+using Clinics.Branches.Contracts;
 using Clinics.Branches.Infrastructure.Persistence;
 using Clinics.Branches.Infrastructure.Queries;
 using Clinics.Branches.Infrastructure.Repositories;
+using Clinics.Branches.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -25,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IDoctorQueries, DoctorQueries>();
         services.AddScoped<IDoctorScheduleRepository, DoctorScheduleRepository>();
         services.AddScoped<IDoctorScheduleQueries, DoctorScheduleQueries>();
+        services.AddScoped<IBranchesCatalog, BranchesCatalog>();
 
         return services;
     }

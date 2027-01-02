@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using System.Security.Claims;
 
 namespace Clinics.Identity.Presentation.Auth;
 
@@ -45,6 +46,16 @@ public static class AuthEndpoints
 
             return Results.Ok(result.Value);
         });
+
+        group.MapGet("/me", (ClaimsPrincipal user) =>
+        {
+            return Results.Ok(new
+            {
+                userId = user.FindFirstValue(ClaimTypes.NameIdentifier),
+                email = user.FindFirstValue(ClaimTypes.Email),
+                role = user.FindFirstValue(ClaimTypes.Role)
+            });
+        }).RequireAuthorization();
 
         return app;
     }

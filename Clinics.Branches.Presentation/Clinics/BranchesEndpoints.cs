@@ -28,7 +28,8 @@ public static class BranchesEndpoints
             }
 
             return Results.Created($"/api/clinics/{result.Value}", new { id = result.Value });
-        });
+        }).RequireAuthorization(policy => policy.RequireRole("Admin"));
+           
 
         group.MapGet("/", async (
     GetClinicsHandler handler,

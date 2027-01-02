@@ -36,7 +36,7 @@ public static class DoctorsEndpoints
             return Results.Created(
                 $"/api/clinics/{clinicId}/doctors/{result.Value}",
                 new { id = result.Value });
-        });
+        }).RequireAuthorization(policy => policy.RequireRole("Admin")); ;
 
         group.MapGet("/", async (
             Guid clinicId,

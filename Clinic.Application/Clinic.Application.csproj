@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
@@ -21,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Clinics.Appointments.Infrastructure\Clinics.Appointments.Infrastructure.csproj" />
     <ProjectReference Include="..\Clinics.Branches.Infrastructure\Clinics.Branches.Infrastructure.csproj" />
     <ProjectReference Include="..\Clinics.Branches.Presentation\Clinics.Branches.Presentation.csproj" />
     <ProjectReference Include="..\Clinics.Identity.Infrastructure\Clinics.Identity.Infrastructure.csproj" />

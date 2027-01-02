@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Clinics.Branches.Application\Clinics.Branches.Application.csproj" />
+    <ProjectReference Include="..\Clinics.Branches.Contracts\Clinics.Branches.Contracts.csproj" />
     <ProjectReference Include="..\Clinics.Domain\Clinics.Branches.Domain.csproj" />
   </ItemGroup>
 
